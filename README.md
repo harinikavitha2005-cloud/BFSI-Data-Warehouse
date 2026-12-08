@@ -36,6 +36,14 @@ The project follows a layered data warehouse architecture:
 5. **Data Mart Layer:** Business-specific analytical datasets.
 6. **Reporting Layer:** SQL-based reports and business insights.
 
+### Data Warehouse ER Diagram
+
+The following diagram illustrates the relationships between the ODS, EDW, and Data Mart layers.
+
+![BFSI Data Warehouse ER Diagram](diagrams/bfsi_architecture.svg)
+
+[View Mermaid Source Code](diagrams/bfsi_er_diagram.mmd)
+
 ## 5. ETL Process
 
 ### Extract
