@@ -1,0 +1,118 @@
+erDiagram
+  ODS_ACCOUNTS ||--o{ ODS_CREDITCARD : contains
+  ODS_ACCOUNTS ||--o{ ODS_TRANSACTIONS : has
+  ODS_ACCOUNTS ||--o{ ODS_PAYMENTS : includes
+  ODS_CREDITCARD ||--o{ DIM_CUSTOMERS : employs
+  ODS_PAYMENTS ||--o{ DIM_EMPLOYEES : contains
+  DIM_CUSTOMERS ||--o{ FACT_LOAN_SUMMARY : records
+  DIM_EMPLOYEES ||--o{ FACT_LOAN_SUMMARY : summarized_by
+  FACT_LOAN_SUMMARY ||--o{ TRANS_MART_BRANCH_SUMMARY : aggregated_for
+  DIM_LOANS ||--o{ FACT_LOANS : takes
+  CC_MART_CREDITCARD ||--o{ FACT_LOANS : owns
+  FACT_LOANS ||--o{ FACT_LOANS : associated_with
+  LOANS_MART_HIGH_VALUE ||--o{ FACT_LOANS : supplies
+  DIM_BRANCHES ||--o{ DIM_CUSTOMERS : contains
+  TRANS_MART_TRANSACTIONS ||--o{ TRANS_MART_BRANCH_SUMMARY : aggregated_for
+  PAYMENT_MART_PAYMENTS ||--o{ TRANS_MART_TRANSACTIONS : contains
+
+  ODS_ACCOUNTS {
+    string AccountType
+    int CreditScore
+    string CustomerID
+    string ManagerID
+  }
+
+  ODS_CREDITCARD {
+    string CustomerID
+    string BillCycle
+    decimal CreditLimit
+  }
+
+  ODS_TRANSACTIONS {
+    string AccountID
+    string Currency
+    datetime Events
+    date TransactionDate
+    string TransactionType
+  }
+
+  ODS_PAYMENTS {
+    decimal Amount
+    string ClearingSystem
+    string CustomerSegment
+    decimal Fee
+    string ToAccountID
+    date PaymentDate
+  }
+
+  DIM_CUSTOMERS {
+    string FirstName
+    string Email
+    string Address
+    string BranchID
+  }
+
+  DIM_EMPLOYEES {
+    string BranchID
+    string LastName
+    string Position
+  }
+
+  DIM_BRANCHES {
+    string BranchName
+    string State
+    string Zipcode
+    date end_date
+  }
+
+  DIM_LOANS {
+    string CustomerID
+    decimal InterestRate
+    string Collateral
+    date EndDate
+  }
+
+  FACT_LOANS {
+    int CustomerID
+    decimal Amount
+    decimal OutstandingBalance
+    string RiskIndicator
+  }
+
+  FACT_LOAN_SUMMARY {
+    string RiskIndicator
+    decimal TotalLoanAmount
+    decimal MaximumLoanAmount
+    int HighValueLoanCount
+    int ClosedLoanCount
+  }
+
+  CC_MART_CREDITCARD {
+    int customerid
+    string firstname
+    decimal creditlimit
+  }
+
+  TRANS_MART_TRANSACTIONS {
+    string AccountID
+    decimal AmountInBaseCurrency
+    string Currency
+  }
+
+  TRANS_MART_BRANCH_SUMMARY {
+    string BranchName
+    int Total_Accounts
+    decimal Total_Transactions
+  }
+
+  PAYMENT_MART_PAYMENTS {
+    decimal Amount
+    decimal AmountInBaseCurrency
+    string Currency
+  }
+
+  LOANS_MART_HIGH_VALUE {
+    int CustomerID
+    decimal Amount
+    string HighValueTag
+  }
